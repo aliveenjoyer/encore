@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Encore: заказ треков за баллы и плашка «что играет» для OBS</title>
-<meta name="description" content="Encore принимает заказы треков за баллы канала Twitch, показывает на стриме, что играет, в одном из 11 стилей и ставит твою музыку на паузу, пока звучит заказ. Бесплатно, Windows 10 и 11, меньше 1 МБ.">
+<meta name="description" content="Encore принимает заказы треков за баллы канала Twitch, показывает на стриме, что играет, в одном из 13 стилей и ставит твою музыку на паузу, пока звучит заказ. Бесплатно, Windows 10 и 11, меньше 1 МБ.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Encore: музыка сама знает, когда помолчать">
-<meta property="og:description" content="Заказ треков за баллы канала, плашка «что играет» для OBS в 11 стилях и автопауза. Бесплатно.">
+<meta property="og:description" content="Заказ треков за баллы канала, плашка «что играет» для OBS в 13 стилях и автопауза. Бесплатно.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://encore.aliveenjoyer.art/">
 <meta property="og:image" content="https://encore.aliveenjoyer.art/assets/og.jpg">
@@ -276,7 +276,7 @@ section { scroll-margin-top: 72px; }
   <section class="block" id="styles" aria-labelledby="h-styles">
     <div class="head">
       <h2 id="h-styles">Плашка под твой стрим.</h2>
-      <p>Одиннадцать стилей, от минимала до киберпанка. У каждого свои картинки, шрифт и анимация. Переключаешь в настройках, OBS подхватывает за секунду.</p>
+      <p>Тринадцать стилей, от минимала до киберпанка, градиента и плашки без фона. У каждого свои картинки, шрифт и анимация. Переключаешь в настройках, OBS подхватывает за секунду.</p>
     </div>
     <div class="tile gallery">
       <div class="stage" role="img" aria-label="Плашка поверх кадра из игры"><div class="bar" id="stageBar"></div></div>
@@ -416,6 +416,8 @@ section { scroll-margin-top: 72px; }
 (function () {
   'use strict';
   var STYLES = [
+    ['gradient', 'Градиент', 'пять своих цветов или готовый набор: пейзаж, закат, море, неон, лаванда'],
+    ['clear', 'Без фона', 'только обложка и текст поверх игры, без подложки'],
     ['future', 'Футуризм', 'HUD-панель с шестиугольной сеткой и бегущим лучом'],
     ['cyber', 'Киберпанк', 'неон, глитч и красно-голубое расслоение букв'],
     ['pickme', 'Пикми', 'розовые блёстки, сердце вместо обложки и бантик'],
@@ -428,7 +430,7 @@ section { scroll-margin-top: 72px; }
     ['solid', 'Плотная', 'то же, только плотная'],
     ['gold', 'Золото', 'золотая рамка на тёмно-зелёном']
   ];
-  var NEW = { future: 1, cyber: 1, pickme: 1, steam: 1, minimal: 1, fashion: 1, lofi: 1, deco: 1 };
+  var NEW = { gradient: 1, clear: 1 };
   function imgs(box) {
     STYLES.forEach(function (s) {
       var i = new Image(); i.src = 'assets/bars/' + s[0] + '.webp'; i.alt = 'Плашка в стиле «' + s[1] + '»'; i.width = 680; i.height = 76; i.dataset.s = s[0];
@@ -459,7 +461,7 @@ section { scroll-margin-top: 72px; }
     say.innerHTML = '<b>' + s[1] + '.</b> ' + s[2].charAt(0).toUpperCase() + s[2].slice(1) + '.';
   }
   picker.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) pick(b.dataset.s); });
-  pick('future');
+  pick('gradient');
 
   // the glass vinyl rises in once it is loaded
   var v = document.querySelector('.art .vinyl');
